@@ -6,6 +6,7 @@ import Location from './components/Location'
 import Differentials from './components/Differentials'
 import ContactCTA from './components/ContactCTA'
 import Footer from './components/Footer'
+import FloatingWhatsApp from './components/FloatingWhatsApp'
 import './App.css'
 
 function App() {
@@ -20,6 +21,7 @@ function App() {
         <Differentials />
         <ContactCTA />
       </main>
+      <FloatingWhatsApp />
       <Footer />
     </div>
   )

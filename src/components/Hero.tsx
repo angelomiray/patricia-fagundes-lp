@@ -19,7 +19,7 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
         >
-          Direito jurídico e previdenciário
+          Direito cível e previdenciário
         </motion.div>
 
         <motion.div
@@ -29,7 +29,7 @@ export default function Hero() {
           transition={{ duration: 1, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
         >
           <div className="hero__logo-frame" aria-hidden="true">
-            <img src="/assets/logo/logo02.png" alt="Patricia Fagundes - Advocacia e Assessoria Jurídica" className="hero__logo" />
+            <img src="/assets/logo/logo02.png" alt="Patrícia Fagundes - Advocacia e Assessoria Jurídica" className="hero__logo" />
           </div>
           <h1 className="hero__brand-name">Patrícia Fagundes</h1>
         </motion.div>
@@ -59,7 +59,7 @@ export default function Hero() {
         </motion.div>
       </div>
 
-      <a href="#sobre" className="hero__scroll" aria-label="Rolar para a secao sobre">
+      <a href="#sobre" className="hero__scroll" aria-label="Rolar para a seção Sobre">
         <span className="hero__scroll-line" />
         <span>Scroll</span>
         <FiChevronDown />

@@ -65,9 +65,9 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
-  object-position: left center;
-  transform: scale(1.12);
-  transform-origin: left center;
+  object-position: center center;
+  transform: scale(1);
+  transform-origin: center center;
 }
 
 .navbar__nav {
@@ -671,52 +671,92 @@
 }
 
 .practice__intro-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   border: 1px solid rgba(77, 50, 33, 0.12);
   border-radius: 1.2rem;
-  padding: clamp(1.1rem, 2.4vw, 1.6rem);
+  padding: clamp(1.1rem, 2.6vw, 1.75rem);
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(255, 252, 248, 0.74)),
-    linear-gradient(135deg, rgba(186, 136, 101, 0.08), transparent 62%);
-  box-shadow: 0 16px 30px rgba(38, 25, 16, 0.06);
+    radial-gradient(circle at 92% -18%, rgba(186, 136, 101, 0.22), transparent 42%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.94), rgba(255, 252, 248, 0.78) 55%, rgba(244, 233, 223, 0.8));
+  box-shadow: 0 20px 36px rgba(38, 25, 16, 0.08);
   display: grid;
-  gap: 0.85rem;
+  gap: 0.95rem;
+}
+
+.practice__intro-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  height: 0.34rem;
+  background: linear-gradient(90deg, rgba(156, 108, 72, 0.92), rgba(77, 50, 33, 0.78));
+  z-index: 1;
+}
+
+.practice__intro-card::after {
+  content: '';
+  position: absolute;
+  width: clamp(7rem, 14vw, 10rem);
+  aspect-ratio: 1;
+  right: clamp(-2.4rem, -2.6vw, -1.4rem);
+  bottom: clamp(-3rem, -3.6vw, -1.9rem);
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(156, 108, 72, 0.17), rgba(156, 108, 72, 0));
+  pointer-events: none;
+  z-index: 0;
 }
 
 .practice__intro-kicker {
   margin: 0;
-  color: var(--color-secondary-brown);
-  font-size: 0.76rem;
-  letter-spacing: 0.2em;
+  width: fit-content;
+  padding: 0.34rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(156, 108, 72, 0.25);
+  background: rgba(255, 255, 255, 0.58);
+  color: rgba(77, 50, 33, 0.92);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  font-weight: 600;
+  font-weight: 700;
+  position: relative;
+  z-index: 1;
 }
 
 .practice__intro-text {
   margin: 0;
-  color: var(--color-neutral-gray-dark);
-  line-height: 1.78;
+  color: rgba(66, 43, 28, 0.9);
+  line-height: 1.74;
+  position: relative;
+  z-index: 1;
 }
 
 .practice__pillars {
   list-style: none;
-  margin: 0.35rem 0 0;
+  margin: 0.25rem 0 0;
   padding: 0;
   display: grid;
-  gap: 0.5rem;
+  gap: 0.52rem;
+  position: relative;
+  z-index: 1;
 }
 
 .practice__pillars li {
   position: relative;
-  padding-left: 1rem;
+  padding: 0.6rem 0.74rem 0.6rem 1.45rem;
+  border: 1px solid rgba(77, 50, 33, 0.1);
+  border-radius: 0.78rem;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(255, 251, 246, 0.56));
   color: rgba(77, 50, 33, 0.82);
-  font-size: 0.94rem;
+  font-size: 0.92rem;
+  line-height: 1.45;
 }
 
 .practice__pillars li::before {
   content: '';
   position: absolute;
-  left: 0;
-  top: 0.52rem;
+  left: 0.66rem;
+  top: 0.98rem;
   width: 0.4rem;
   height: 0.4rem;
   border-radius: 999px;
@@ -1194,7 +1234,7 @@
 }
 
 .whatsapp-float svg {
-  font-size: 1.55rem;
+  font-size: 1.9rem;
 }
 
 .whatsapp-float:hover {
@@ -1265,12 +1305,13 @@
 .footer__brand {
   display: flex;
   align-items: center;
+  justify-content: flex-start;
   gap: 1rem;
 }
 
 .footer__logo {
-  width: 4.5rem;
-  height: 4.5rem;
+  width: clamp(7rem, 14vw, 10rem);
+  height: auto;
   object-fit: contain;
 }
 
@@ -1323,12 +1364,6 @@
   color: var(--color-primary-dark-brown);
 }
 
-.footer__logo {
-  width: clamp(7rem, 14vw, 10rem);
-  height: auto;
-  object-fit: contain;
-}
-
 .footer__bottom {
   padding-top: 0.8rem;
   border-top: 1px solid rgba(77, 50, 33, 0.12);
@@ -1338,6 +1373,12 @@
   gap: 1rem;
   color: var(--color-neutral-gray-dark);
   font-size: 0.88rem;
+}
+
+@media (min-width: 768px) {
+  .footer__logo {
+    width: clamp(13rem, 24vw, 18rem);
+  }
 }
 
 @media (max-width: 960px) {
@@ -1379,6 +1420,10 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .practice .section__title {
+    max-width: 28ch;
+  }
+
   .about__steps {
     grid-template-columns: 1fr;
   }
@@ -1417,6 +1462,10 @@
 
   .about__card--brand {
     aspect-ratio: 4 / 5;
+    display: none;
+  }
+
+  .about__card--brand.about__card--active {
     display: grid;
   }
 
@@ -1490,7 +1539,47 @@
   }
 
   .practice__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: clamp(16rem, 82vw, 20rem);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 0.35rem;
+    padding-right: 0.55rem;
+  }
+
+  .practice__panel {
+    scroll-snap-align: start;
+    min-height: 100%;
+  }
+
+  .practice__intro-card {
+    padding: 1rem;
+    gap: 0.78rem;
+  }
+
+  .practice__pillars li {
+    font-size: 0.88rem;
+    padding: 0.52rem 0.66rem 0.52rem 1.35rem;
+  }
+
+  .practice__pillars li::before {
+    top: 0.86rem;
+    left: 0.6rem;
+  }
+
+  .practice .section__title {
+    max-width: 20ch;
+  }
+
+  .footer__brand {
+    justify-content: center;
+  }
+
+  .footer__logo {
+    width: clamp(12rem, 58vw, 17rem);
   }
 
   .location__frame {

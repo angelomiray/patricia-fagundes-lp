@@ -5,9 +5,14 @@ export default function Hero() {
   return (
     <section id="inicio" className="hero">
       <div className="hero__media" aria-hidden="true">
-        <video className="hero__video" autoPlay muted loop playsInline preload="metadata">
-          <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4" />
-        </video>
+        <img
+          className="hero__video"
+          src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1600&q=80"
+          alt=""
+          aria-hidden="true"
+          loading="eager"
+          decoding="async"
+        />
       </div>
       <div className="hero__overlay" />
       <div className="hero__grain" />
